@@ -25,6 +25,7 @@ jobs:
           config_timezone: Asia/Karachi
           config_display: columns
           config_twemoji: no
+          config_animations: no
 
           # ── Base sections ───────────────────────────────────────
           # header      → avatar, name, joined date, followers
@@ -42,34 +43,21 @@ jobs:
 
           # ── Issues & pull requests (open / closed / merged) ─────
           plugin_followup: yes
-          plugin_followup_sections: user, repositories
-
-          # ── Lines of code added / removed ───────────────────────
-          plugin_lines: yes
+          plugin_followup_sections: user
 
           # ── Most used languages ─────────────────────────────────
           plugin_languages: yes
           plugin_languages_sections: most-used
-          plugin_languages_details: percentage, bytes-size
+          plugin_languages_details: percentage
           plugin_languages_limit: 8
-          plugin_languages_threshold: 1%
-          plugin_languages_other: yes
 
           # ── Coding habits: commits per hour / per weekday ───────
           plugin_habits: yes
           plugin_habits_charts: yes
-          plugin_habits_charts_type: classic
           plugin_habits_facts: no
-          plugin_habits_from: 200
-          plugin_habits_days: 30
+          plugin_habits_days: 14
 
-          # ── Contributions to organization repositories ──────────
+          # ── Organizations you contribute to ─────────────────────
           plugin_notable: yes
           plugin_notable_from: organization
-          plugin_notable_repositories: yes
-
-          # ── Achievements ────────────────────────────────────────
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: B
-          plugin_achievements_secrets: no
+          plugin_notable_repositories: no
