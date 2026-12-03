@@ -90,7 +90,9 @@ function render(entries) {
   const shown = entries.slice(0, LIMIT);
   const rest = entries.slice(LIMIT).reduce((s, [, size]) => s + size, 0);
   if (rest > 0) shown.push(["Other", rest, "#8b949e"]);
-  const items = shown.map(([name, size, color]) => ({ name, color, pct: (size / total) * 100 }));
+  const items = shown
+    .map(([name, size, color]) => ({ name, color, pct: (size / total) * 100 }))
+    .filter(({ pct }) => pct >= 0.05); // hide entries that would read "0.0%"
 
   const W = 960, PAD = 8, BAR_Y = 38, COLS = 4, ROW_H = 24, LIST_Y = 72;
   const rows = Math.ceil(items.length / COLS);

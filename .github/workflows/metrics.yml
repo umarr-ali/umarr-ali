@@ -30,9 +30,8 @@ jobs:
 
           # header → avatar, name, joined date, followers
           # activity → commits, PRs opened, PRs reviewed, issues, comments
-          # community → organizations, following
-          # repositories → repos, stars, forks, releases, disk usage
-          base: header, activity, community, repositories
+          # (community and repositories sections are off: they were mostly 0 rows)
+          base: header, activity
           # count organization repos (CydeaTech, Agile-Suite) too
           repositories_affiliations: owner, collaborator, organization_member
 

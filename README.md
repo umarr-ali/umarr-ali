@@ -1,4 +1,9 @@
 <p align="center">
+  I am a Software Engineer at <a href="https://github.com/cybercydeatech">CydeaTech</a>. I work on software security and threat intel,<br/>
+  with Keycloak, Kafka, Redis and Microservices.
+</p>
+
+<p align="center">
   <img src="./metrics.svg" width="49%" align="top" alt="GitHub activity: commits, pull requests, issues and code reviews" />
   <img src="./metrics.more.svg" width="49%" align="top" alt="Organizations and contributions calendar" />
 </p>
