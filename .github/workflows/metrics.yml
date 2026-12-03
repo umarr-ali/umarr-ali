@@ -15,49 +15,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # ── Left card: profile, activity, repositories, issues & PRs ─────────
       - uses: lowlighter/metrics@latest
         with:
-          # ── Setup ───────────────────────────────────────────────
           filename: metrics.svg
           token: ${{ secrets.METRICS_TOKEN }}
           user: umarr-ali
           template: classic
           config_timezone: Asia/Karachi
-          config_display: columns
           config_twemoji: no
           config_animations: no
 
-          # ── Base sections ───────────────────────────────────────
-          # header      → avatar, name, joined date, followers
-          # activity    → commits, PRs opened, PRs reviewed, issues, comments
-          # community   → organizations, following, sponsors
-          # repositories→ repos, stars, forks, releases, disk usage
+          # header → avatar, name, joined date, followers
+          # activity → commits, PRs opened, PRs reviewed, issues, comments
+          # community → organizations, following
+          # repositories → repos, stars, forks, releases, disk usage
           base: header, activity, community, repositories
-          # count organization repos (CydeaTech, Agile-Suite) too, not only your own
+          # count organization repos (CydeaTech, Agile-Suite) too
           repositories_affiliations: owner, collaborator, organization_member
-          commits_authoring: umarr-ali, Umar Ali
 
-          # ── 3D contributions calendar + streak ──────────────────
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-          # ── Issues & pull requests (open / closed / merged) ─────
+          # Issues & pull requests you created (open / closed / merged)
           plugin_followup: yes
           plugin_followup_sections: user
 
-          # ── Most used languages ─────────────────────────────────
+      # ── Right card: languages, organizations, contributions calendar ─────
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics.more.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: umarr-ali
+          template: classic
+          config_timezone: Asia/Karachi
+          config_twemoji: no
+          config_animations: no
+          base: ""
+          repositories_affiliations: owner, collaborator, organization_member
+
+          # Most used languages
           plugin_languages: yes
           plugin_languages_sections: most-used
+          plugin_languages_categories: programming, markup, data, prose
           plugin_languages_details: percentage
           plugin_languages_limit: 8
 
-          # ── Coding habits: commits per hour / per weekday ───────
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_facts: no
-          plugin_habits_days: 14
-
-          # ── Organizations you contribute to ─────────────────────
+          # Organizations you contribute to
           plugin_notable: yes
           plugin_notable_from: organization
           plugin_notable_repositories: no
+
+          # 3D contributions calendar + streaks
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
