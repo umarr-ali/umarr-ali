@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+
       # ── Left card: profile, activity, repositories, issues & PRs ─────────
       - uses: lowlighter/metrics@latest
         with:
@@ -38,7 +40,7 @@ jobs:
           plugin_followup: yes
           plugin_followup_sections: user
 
-      # ── Right card: languages, organizations, contributions calendar ─────
+      # ── Right card: organizations, contributions calendar ────────────────
       - uses: lowlighter/metrics@latest
         with:
           filename: metrics.more.svg
@@ -51,13 +53,6 @@ jobs:
           base: ""
           repositories_affiliations: owner, collaborator, organization_member
 
-          # Most used languages
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_categories: programming, markup, data, prose
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-
           # Organizations you contribute to
           plugin_notable: yes
           plugin_notable_from: organization
@@ -66,3 +61,19 @@ jobs:
           # 3D contributions calendar + streaks
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
+
+      # ── Bottom strip: most used languages (own + contributed repos) ──────
+      - name: Build languages.svg
+        run: node .github/scripts/languages.mjs languages.svg
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+
+      - name: Commit languages.svg
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add languages.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update languages.svg [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

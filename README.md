@@ -1,6 +1,10 @@
 <p align="center">
   <img src="./metrics.svg" width="49%" align="top" alt="GitHub activity: commits, pull requests, issues and code reviews" />
-  <img src="./metrics.more.svg" width="49%" align="top" alt="Most used languages, organizations and contributions calendar" />
+  <img src="./metrics.more.svg" width="49%" align="top" alt="Organizations and contributions calendar" />
+</p>
+
+<p align="center">
+  <img src="./languages.svg" width="98%" alt="Most used languages" />
 </p>
 
 <h3 align="center">Skills</h3>
