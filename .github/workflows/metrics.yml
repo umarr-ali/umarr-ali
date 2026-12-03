@@ -5,8 +5,7 @@ on:
     - cron: "0 0 * * *"   # refresh every day at midnight UTC
   workflow_dispatch:       # "Run workflow" button in the Actions tab
   push:
-    branches: [main]
-    paths: [".github/workflows/metrics.yml"]
+    branches: [main]       # also refresh whenever you push to main
 
 permissions:
   contents: write

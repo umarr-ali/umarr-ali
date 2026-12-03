@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-label="GitHub metrics are being generated">
+  <rect x="0.5" y="0.5" width="899" height="119" rx="8" fill="none" stroke="#8B949E" stroke-opacity=".35"/>
+  <text x="450" y="56" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#8B949E">GitHub metrics are being generated</text>
+  <text x="450" y="80" text-anchor="middle" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#8B949E">This image is replaced automatically by the Metrics workflow.</text>
+</svg>
