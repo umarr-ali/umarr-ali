@@ -9,7 +9,7 @@ import { writeFileSync } from "node:fs";
 
 const OUT = process.argv[2] ?? "languages.svg";
 const LIMIT = 8;          // languages shown by name; the rest become "Other"
-const IGNORED = new Set([]); // e.g. "HTML", "CSS", "Dockerfile"
+const IGNORED = new Set(["HTML", "CSS", "Jupyter Notebook"]); // file-size heavy, not hand-written code
 
 async function gql(query, variables = {}) {
   const res = await fetch("https://api.github.com/graphql", {
